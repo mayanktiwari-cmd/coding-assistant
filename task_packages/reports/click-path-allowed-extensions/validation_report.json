@@ -1,0 +1,232 @@
+{
+  "package_id": "click-path-allowed-extensions",
+  "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+  "repo": "pallets/click",
+  "overall": "pass",
+  "mutation_kill_rate": 1.0,
+  "duration_sec": 6.57,
+  "generated_at": "2026-12-06T16:41:12.541943+00:00",
+  "gates": [
+    {
+      "name": "feature_tests_fail_on_base",
+      "status": "pass",
+      "evidence": {
+        "reward": 0.0,
+        "feature_passed": "0/15",
+        "regression_failures": [],
+        "error": null,
+        "expected_reward": 0.0,
+        "f2p_total": 15,
+        "feature_tests_passing_on_base": []
+      }
+    },
+    {
+      "name": "feature_tests_pass_with_patch",
+      "status": "pass",
+      "evidence": {
+        "reward": 1.0,
+        "feature_passed": "15/15",
+        "regression_failures": [],
+        "error": null,
+        "expected_reward": 1.0,
+        "failing_feature_tests": []
+      }
+    },
+    {
+      "name": "regression_existing_tests_pass",
+      "status": "pass",
+      "evidence": {
+        "pass_to_pass_total": 629,
+        "failing_before_patch": [],
+        "failing_after_patch": [],
+        "baseline_suite": {
+          "total": 650,
+          "passed": 627,
+          "skipped": 23,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "name": "mutation_kill_rate",
+      "status": "pass",
+      "evidence": {
+        "kill_rate": 1.0,
+        "threshold": 0.8,
+        "mutants_injected": 8,
+        "mutants_killed": 8,
+        "invalid_mutants": 0,
+        "mutants": [
+          {
+            "mutant": "case_sensitive",
+            "description": "extension comparison is case-sensitive",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_path_allowed_extensions.py::test_case_insensitive_match"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "single_suffix_only",
+            "description": "multi-part extensions such as .tar.gz are not supported",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_path_allowed_extensions.py::test_multi_part_extension"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "dotfile_counts",
+            "description": "a file named exactly like the extension is accepted",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_path_allowed_extensions.py::test_bare_extension_name_rejected"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "directories_checked",
+            "description": "existing directories are also required to have an extension",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_path_allowed_extensions.py::test_directories_skip_extension_check"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "no_config_validation",
+            "description": "extensions without a leading dot are accepted",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_path_allowed_extensions.py::test_invalid_configuration[bad0]",
+              "tests/test_feature_path_allowed_extensions.py::test_invalid_configuration[bad2]"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "empty_list_allowed",
+            "description": "an empty extension list silently rejects everything",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_path_allowed_extensions.py::test_invalid_configuration[bad1]"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "only_existing_files",
+            "description": "the check is skipped for paths that do not exist",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_path_allowed_extensions.py::test_bare_extension_name_rejected",
+              "tests/test_feature_path_allowed_extensions.py::test_checked_for_missing_and_existing_files",
+              "tests/test_feature_path_allowed_extensions.py::test_disallowed_extension_rejected",
+              "tests/test_feature_path_allowed_extensions.py::test_multi_part_extension",
+              "tests/test_feature_path_allowed_extensions.py::test_name_follows_path_kind"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "message_lists_nothing",
+            "description": "error message omits the allowed extensions",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_path_allowed_extensions.py::test_disallowed_extension_rejected",
+              "tests/test_feature_path_allowed_extensions.py::test_name_follows_path_kind"
+            ],
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "flakiness_5_runs",
+      "status": "pass",
+      "evidence": {
+        "runs": 5,
+        "distinct_outcome_sets": 1,
+        "flaky": 0,
+        "details": [
+          {
+            "shuffle_seed": 1,
+            "reward": 1.0,
+            "tests": 17
+          },
+          {
+            "shuffle_seed": 2,
+            "reward": 1.0,
+            "tests": 17
+          },
+          {
+            "shuffle_seed": 3,
+            "reward": 1.0,
+            "tests": 17
+          },
+          {
+            "shuffle_seed": 4,
+            "reward": 1.0,
+            "tests": 17
+          },
+          {
+            "shuffle_seed": 5,
+            "reward": 1.0,
+            "tests": 17
+          }
+        ]
+      }
+    },
+    {
+      "name": "spec_to_test_traceability",
+      "status": "pass",
+      "evidence": {
+        "requirements": 7,
+        "coverage": {
+          "R1": [
+            "test_allowed_extension_accepted",
+            "test_default_is_none"
+          ],
+          "R2": [
+            "test_allowed_extension_accepted",
+            "test_case_insensitive_match",
+            "test_multi_part_extension",
+            "test_bare_extension_name_rejected",
+            "test_path_type_and_pathlike_input"
+          ],
+          "R3": [
+            "test_disallowed_extension_rejected",
+            "test_name_follows_path_kind"
+          ],
+          "R4": [
+            "test_checked_for_missing_and_existing_files"
+          ],
+          "R5": [
+            "test_directories_skip_extension_check",
+            "test_dash_skips_extension_check"
+          ],
+          "R6": [
+            "test_invalid_configuration"
+          ],
+          "R7": [
+            "test_default_is_none"
+          ]
+        },
+        "uncovered_requirements": [],
+        "tests_without_requirement": [],
+        "unknown_requirement_refs": [],
+        "leaked_solution_lines": [],
+        "instruction_mentions_hidden_tests": []
+      }
+    },
+    {
+      "name": "over_specification_second_solution",
+      "status": "pass",
+      "evidence": {
+        "reward": 1.0,
+        "feature_passed": "15/15",
+        "regression_failures": [],
+        "error": null,
+        "failing_feature_tests": [],
+        "note": "independent implementation with a different design; failures indicate tests coupled to the reference internals"
+      }
+    }
+  ]
+}

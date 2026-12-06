@@ -1,0 +1,102 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1841,15 +1841,56 @@
+         #: The registered subcommands by their exported names.
+         self.commands: t.MutableMapping[str, Command] = commands
+ 
+-    def add_command(self, cmd: Command, name: t.Optional[str] = None) -> None:
++        #: Maps alias names to the canonical names in :attr:`commands`.
++        self._aliases: t.Dict[str, str] = {}
++
++    def add_command(
++        self,
++        cmd: Command,
++        name: t.Optional[str] = None,
++        aliases: t.Optional[t.Sequence[str]] = None,
++    ) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
++
++        :param aliases: Alternative names that also invoke the command.
++
++        .. versionchanged:: 8.2
++            Added the ``aliases`` parameter.
+         """
+         name = name or cmd.name
+         if name is None:
+             raise TypeError("Command has no name.")
+         _check_multicommand(self, name, cmd, register=True)
++
++        if isinstance(aliases, str):
++            aliases = [aliases]
++
++        alias_list = list(aliases or ())
++
++        if name in self._aliases:
++            raise ValueError(
++                f"Cannot register command {name!r}: the name is already used as"
++                f" an alias of {self._aliases[name]!r}."
++            )
++
++        for alias in alias_list:
++            if alias == name or alias in self.commands:
++                raise ValueError(
++                    f"Alias {alias!r} conflicts with an existing command name."
++                )
++
++            owner = self._aliases.get(alias)
++
++            if owner is not None and owner != name:
++                raise ValueError(
++                    f"Alias {alias!r} is already used by command {owner!r}."
++                )
++
+         self.commands[name] = cmd
++
++        for alias in alias_list:
++            self._aliases[alias] = name
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1890,9 +1931,11 @@
+         if self.command_class and kwargs.get("cls") is None:
+             kwargs["cls"] = self.command_class
+ 
++        aliases = kwargs.pop("aliases", None)
++
+         def decorator(f: t.Callable[..., t.Any]) -> Command:
+             cmd: Command = command(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, aliases=aliases)
+             return cmd
+ 
+         if func is not None:
+@@ -1953,7 +1996,26 @@
+         return decorator
+ 
+     def get_command(self, ctx: Context, cmd_name: str) -> t.Optional[Command]:
+-        return self.commands.get(cmd_name)
++        cmd = self.commands.get(cmd_name)
++
++        if cmd is None and cmd_name in self._aliases:
++            cmd = self.commands.get(self._aliases[cmd_name])
++
++        return cmd
++
++    def resolve_command(
++        self, ctx: Context, args: t.List[str]
++    ) -> t.Tuple[t.Optional[str], t.Optional[Command], t.List[str]]:
++        cmd_name, cmd, rest = super().resolve_command(ctx, args)
++
++        if (
++            cmd_name is not None
++            and cmd_name not in self.commands
++            and cmd_name in self._aliases
++        ):
++            cmd_name = self._aliases[cmd_name]
++
++        return cmd_name, cmd, rest
+ 
+     def list_commands(self, ctx: Context) -> t.List[str]:
+         return sorted(self.commands)

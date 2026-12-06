@@ -1,0 +1,222 @@
+{
+  "package_id": "click-intrange-step",
+  "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+  "repo": "pallets/click",
+  "overall": "pass",
+  "mutation_kill_rate": 1.0,
+  "duration_sec": 6.03,
+  "generated_at": "2026-12-06T16:40:57.783838+00:00",
+  "gates": [
+    {
+      "name": "feature_tests_fail_on_base",
+      "status": "pass",
+      "evidence": {
+        "reward": 0.0,
+        "feature_passed": "0/14",
+        "regression_failures": [],
+        "error": null,
+        "expected_reward": 0.0,
+        "f2p_total": 14,
+        "feature_tests_passing_on_base": []
+      }
+    },
+    {
+      "name": "feature_tests_pass_with_patch",
+      "status": "pass",
+      "evidence": {
+        "reward": 1.0,
+        "feature_passed": "14/14",
+        "regression_failures": [],
+        "error": null,
+        "expected_reward": 1.0,
+        "failing_feature_tests": []
+      }
+    },
+    {
+      "name": "regression_existing_tests_pass",
+      "status": "pass",
+      "evidence": {
+        "pass_to_pass_total": 630,
+        "failing_before_patch": [],
+        "failing_after_patch": [],
+        "baseline_suite": {
+          "total": 650,
+          "passed": 627,
+          "skipped": 23,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "name": "mutation_kill_rate",
+      "status": "pass",
+      "evidence": {
+        "kill_rate": 1.0,
+        "threshold": 0.8,
+        "mutants_injected": 7,
+        "mutants_killed": 7,
+        "invalid_mutants": 0,
+        "mutants": [
+          {
+            "mutant": "base_always_zero",
+            "description": "grid origin ignores min",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_intrange_step.py::test_grid_origin_is_min"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "no_clamp_snapping",
+            "description": "clamped values are not moved onto the grid",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_intrange_step.py::test_clamp_snaps_into_range",
+              "tests/test_feature_intrange_step.py::test_clamp_with_open_bounds"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "high_clamp_rounds_up",
+            "description": "values clamped at max are rounded up (outside the range)",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_intrange_step.py::test_clamp_snaps_into_range",
+              "tests/test_feature_intrange_step.py::test_clamp_with_open_bounds"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "no_step_validation",
+            "description": "invalid step values are accepted",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_intrange_step.py::test_invalid_step_rejected[-5]",
+              "tests/test_feature_intrange_step.py::test_invalid_step_rejected[0]",
+              "tests/test_feature_intrange_step.py::test_invalid_step_rejected[2.5]",
+              "tests/test_feature_intrange_step.py::test_invalid_step_rejected[5]",
+              "tests/test_feature_intrange_step.py::test_invalid_step_rejected[True]"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "bool_step_accepted",
+            "description": "True is accepted as step=1",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_intrange_step.py::test_invalid_step_rejected[True]"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "clamp_hides_offgrid",
+            "description": "in-range off-grid values are silently snapped when clamp=True",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_intrange_step.py::test_clamp_does_not_hide_off_grid_values"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "generic_message",
+            "description": "error message lacks the grid description",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_intrange_step.py::test_grid_origin_is_min",
+              "tests/test_feature_intrange_step.py::test_grid_origin_zero_without_min",
+              "tests/test_feature_intrange_step.py::test_off_grid_value_rejected"
+            ],
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "flakiness_5_runs",
+      "status": "pass",
+      "evidence": {
+        "runs": 5,
+        "distinct_outcome_sets": 1,
+        "flaky": 0,
+        "details": [
+          {
+            "shuffle_seed": 1,
+            "reward": 1.0,
+            "tests": 17
+          },
+          {
+            "shuffle_seed": 2,
+            "reward": 1.0,
+            "tests": 17
+          },
+          {
+            "shuffle_seed": 3,
+            "reward": 1.0,
+            "tests": 17
+          },
+          {
+            "shuffle_seed": 4,
+            "reward": 1.0,
+            "tests": 17
+          },
+          {
+            "shuffle_seed": 5,
+            "reward": 1.0,
+            "tests": 17
+          }
+        ]
+      }
+    },
+    {
+      "name": "spec_to_test_traceability",
+      "status": "pass",
+      "evidence": {
+        "requirements": 6,
+        "coverage": {
+          "R1": [
+            "test_on_grid_values_accepted",
+            "test_step_none_keeps_behaviour"
+          ],
+          "R2": [
+            "test_on_grid_values_accepted",
+            "test_off_grid_value_rejected",
+            "test_grid_origin_is_min",
+            "test_grid_origin_zero_without_min",
+            "test_range_checked_before_step"
+          ],
+          "R3": [
+            "test_off_grid_value_rejected"
+          ],
+          "R4": [
+            "test_clamp_snaps_into_range",
+            "test_clamp_with_open_bounds",
+            "test_clamp_does_not_hide_off_grid_values"
+          ],
+          "R5": [
+            "test_invalid_step_rejected"
+          ],
+          "R6": [
+            "test_step_none_keeps_behaviour"
+          ]
+        },
+        "uncovered_requirements": [],
+        "tests_without_requirement": [],
+        "unknown_requirement_refs": [],
+        "leaked_solution_lines": [],
+        "instruction_mentions_hidden_tests": []
+      }
+    },
+    {
+      "name": "over_specification_second_solution",
+      "status": "pass",
+      "evidence": {
+        "reward": 1.0,
+        "feature_passed": "14/14",
+        "regression_failures": [],
+        "error": null,
+        "failing_feature_tests": [],
+        "note": "independent implementation with a different design; failures indicate tests coupled to the reference internals"
+      }
+    }
+  ]
+}

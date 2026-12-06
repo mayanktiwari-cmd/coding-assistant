@@ -1,0 +1,221 @@
+{
+  "package_id": "click-option-conflicts-with",
+  "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+  "repo": "pallets/click",
+  "overall": "pass",
+  "mutation_kill_rate": 1.0,
+  "duration_sec": 6.39,
+  "generated_at": "2026-12-06T16:41:05.021564+00:00",
+  "gates": [
+    {
+      "name": "feature_tests_fail_on_base",
+      "status": "pass",
+      "evidence": {
+        "reward": 0.0,
+        "feature_passed": "0/10",
+        "regression_failures": [],
+        "error": null,
+        "expected_reward": 0.0,
+        "f2p_total": 10,
+        "feature_tests_passing_on_base": []
+      }
+    },
+    {
+      "name": "feature_tests_pass_with_patch",
+      "status": "pass",
+      "evidence": {
+        "reward": 1.0,
+        "feature_passed": "10/10",
+        "regression_failures": [],
+        "error": null,
+        "expected_reward": 1.0,
+        "failing_feature_tests": []
+      }
+    },
+    {
+      "name": "regression_existing_tests_pass",
+      "status": "pass",
+      "evidence": {
+        "pass_to_pass_total": 629,
+        "failing_before_patch": [],
+        "failing_after_patch": [],
+        "baseline_suite": {
+          "total": 650,
+          "passed": 627,
+          "skipped": 23,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "name": "mutation_kill_rate",
+      "status": "pass",
+      "evidence": {
+        "kill_rate": 1.0,
+        "threshold": 0.8,
+        "mutants_injected": 7,
+        "mutants_killed": 7,
+        "invalid_mutants": 0,
+        "mutants": [
+          {
+            "mutant": "checks_ctx_params",
+            "description": "conflict detected via already-processed ctx.params (order dependent, counts defaults)",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_conflicts_with.py::test_callback_not_run_on_conflict",
+              "tests/test_feature_option_conflicts_with.py::test_conflicting_options_fail"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "ignores_own_presence",
+            "description": "raises even when the declaring option itself was not given",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_conflicts_with.py::test_single_option_is_fine"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "string_split_into_chars",
+            "description": "a single string is iterated character by character",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_conflicts_with.py::test_single_string_accepted"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "self_conflict_allowed",
+            "description": "no ValueError when an option lists itself",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_conflicts_with.py::test_self_conflict_rejected"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "only_first_name_checked",
+            "description": "only the first entry of conflicts_with is enforced",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_conflicts_with.py::test_any_listed_name_conflicts"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "message_without_other",
+            "description": "error message does not name the other option",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_conflicts_with.py::test_any_listed_name_conflicts",
+              "tests/test_feature_option_conflicts_with.py::test_conflict_detected_in_either_order",
+              "tests/test_feature_option_conflicts_with.py::test_conflicting_options_fail",
+              "tests/test_feature_option_conflicts_with.py::test_single_string_accepted"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "warn_instead_of_fail",
+            "description": "conflict only prints a warning and continues",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_conflicts_with.py::test_any_listed_name_conflicts",
+              "tests/test_feature_option_conflicts_with.py::test_callback_not_run_on_conflict",
+              "tests/test_feature_option_conflicts_with.py::test_conflict_detected_in_either_order",
+              "tests/test_feature_option_conflicts_with.py::test_conflicting_options_fail",
+              "tests/test_feature_option_conflicts_with.py::test_single_string_accepted"
+            ],
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "flakiness_5_runs",
+      "status": "pass",
+      "evidence": {
+        "runs": 5,
+        "distinct_outcome_sets": 1,
+        "flaky": 0,
+        "details": [
+          {
+            "shuffle_seed": 1,
+            "reward": 1.0,
+            "tests": 12
+          },
+          {
+            "shuffle_seed": 2,
+            "reward": 1.0,
+            "tests": 12
+          },
+          {
+            "shuffle_seed": 3,
+            "reward": 1.0,
+            "tests": 12
+          },
+          {
+            "shuffle_seed": 4,
+            "reward": 1.0,
+            "tests": 12
+          },
+          {
+            "shuffle_seed": 5,
+            "reward": 1.0,
+            "tests": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "spec_to_test_traceability",
+      "status": "pass",
+      "evidence": {
+        "requirements": 7,
+        "coverage": {
+          "R1": [
+            "test_single_string_accepted",
+            "test_attribute_exposed_as_tuple"
+          ],
+          "R2": [
+            "test_conflicting_options_fail",
+            "test_callback_not_run_on_conflict"
+          ],
+          "R3": [
+            "test_conflict_detected_in_either_order"
+          ],
+          "R4": [
+            "test_defaults_and_envvars_do_not_conflict",
+            "test_default_map_does_not_conflict"
+          ],
+          "R5": [
+            "test_single_option_is_fine"
+          ],
+          "R6": [
+            "test_self_conflict_rejected"
+          ],
+          "R7": [
+            "test_any_listed_name_conflicts"
+          ]
+        },
+        "uncovered_requirements": [],
+        "tests_without_requirement": [],
+        "unknown_requirement_refs": [],
+        "leaked_solution_lines": [],
+        "instruction_mentions_hidden_tests": []
+      }
+    },
+    {
+      "name": "over_specification_second_solution",
+      "status": "pass",
+      "evidence": {
+        "reward": 1.0,
+        "feature_passed": "10/10",
+        "regression_failures": [],
+        "error": null,
+        "failing_feature_tests": [],
+        "note": "independent implementation with a different design; failures indicate tests coupled to the reference internals"
+      }
+    }
+  ]
+}

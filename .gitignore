@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
+.venv/
+click-main/
+click-main.zip
+jsoncpp-master/
+jsoncpp-master.zip
+zod-main/
+zod-main.zip
+task_package/
+jobs/

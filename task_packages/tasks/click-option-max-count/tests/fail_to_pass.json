@@ -1,0 +1,13 @@
+[
+  "tests/test_feature_option_max_count.py::test_attribute_and_default",
+  "tests/test_feature_option_max_count.py::test_checked_before_callback",
+  "tests/test_feature_option_max_count.py::test_counts_occurrences_for_nargs",
+  "tests/test_feature_option_max_count.py::test_envvar_values_limited",
+  "tests/test_feature_option_max_count.py::test_invalid_max_count[-1]",
+  "tests/test_feature_option_max_count.py::test_invalid_max_count[0]",
+  "tests/test_feature_option_max_count.py::test_invalid_max_count[1.5]",
+  "tests/test_feature_option_max_count.py::test_invalid_max_count[True]",
+  "tests/test_feature_option_max_count.py::test_over_limit_rejected",
+  "tests/test_feature_option_max_count.py::test_requires_multiple",
+  "tests/test_feature_option_max_count.py::test_up_to_limit_accepted"
+]

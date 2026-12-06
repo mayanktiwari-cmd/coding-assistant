@@ -1,0 +1,66 @@
+diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -811,6 +811,7 @@
+         allow_dash: bool = False,
+         path_type: t.Optional[t.Type[t.Any]] = None,
+         executable: bool = False,
++        allowed_extensions: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+     ):
+         self.exists = exists
+         self.file_okay = file_okay
+@@ -821,6 +822,27 @@
+         self.resolve_path = resolve_path
+         self.allow_dash = allow_dash
+         self.type = path_type
++
++        if isinstance(allowed_extensions, str):
++            allowed_extensions = (allowed_extensions,)
++
++        if allowed_extensions is not None:
++            normalized = []
++
++            for ext in allowed_extensions:
++                if not isinstance(ext, str) or not ext.startswith(".") or ext == ".":
++                    raise ValueError(
++                        f"Invalid extension {ext!r}: extensions must start with '.'."
++                    )
++
++                normalized.append(ext.lower())
++
++            if not normalized:
++                raise ValueError("'allowed_extensions' must not be empty.")
++
++            self.allowed_extensions: t.Optional[t.Tuple[str, ...]] = tuple(normalized)
++        else:
++            self.allowed_extensions = None
+ 
+         if self.file_okay and not self.dir_okay:
+             self.name: str = _("file")
+@@ -865,6 +887,26 @@
+         is_dash = self.file_okay and self.allow_dash and rv in (b"-", "-")
+ 
+         if not is_dash:
++            if self.allowed_extensions is not None and not os.path.isdir(rv):
++                basename = os.path.basename(os.fsdecode(rv)).lower()
++
++                if not any(
++                    basename.endswith(ext) and len(basename) > len(ext)
++                    for ext in self.allowed_extensions
++                ):
++                    self.fail(
++                        _(
++                            "{name} {filename!r} does not have an allowed"
++                            " extension ({extensions})."
++                        ).format(
++                            name=self.name.title(),
++                            filename=format_filename(value),
++                            extensions=", ".join(self.allowed_extensions),
++                        ),
++                        param,
++                        ctx,
++                    )
++
+             if self.resolve_path:
+                 # os.path.realpath doesn't resolve symlinks on Windows
+                 # until Python 3.8. Use pathlib for now.

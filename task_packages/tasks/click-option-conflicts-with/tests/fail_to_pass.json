@@ -1,0 +1,12 @@
+[
+  "tests/test_feature_option_conflicts_with.py::test_any_listed_name_conflicts",
+  "tests/test_feature_option_conflicts_with.py::test_attribute_exposed_as_tuple",
+  "tests/test_feature_option_conflicts_with.py::test_callback_not_run_on_conflict",
+  "tests/test_feature_option_conflicts_with.py::test_conflict_detected_in_either_order",
+  "tests/test_feature_option_conflicts_with.py::test_conflicting_options_fail",
+  "tests/test_feature_option_conflicts_with.py::test_default_map_does_not_conflict",
+  "tests/test_feature_option_conflicts_with.py::test_defaults_and_envvars_do_not_conflict",
+  "tests/test_feature_option_conflicts_with.py::test_self_conflict_rejected",
+  "tests/test_feature_option_conflicts_with.py::test_single_option_is_fine",
+  "tests/test_feature_option_conflicts_with.py::test_single_string_accepted"
+]

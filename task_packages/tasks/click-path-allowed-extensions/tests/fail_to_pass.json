@@ -1,0 +1,17 @@
+[
+  "tests/test_feature_path_allowed_extensions.py::test_allowed_extension_accepted",
+  "tests/test_feature_path_allowed_extensions.py::test_bare_extension_name_rejected",
+  "tests/test_feature_path_allowed_extensions.py::test_case_insensitive_match",
+  "tests/test_feature_path_allowed_extensions.py::test_checked_for_missing_and_existing_files",
+  "tests/test_feature_path_allowed_extensions.py::test_dash_skips_extension_check",
+  "tests/test_feature_path_allowed_extensions.py::test_default_is_none",
+  "tests/test_feature_path_allowed_extensions.py::test_directories_skip_extension_check",
+  "tests/test_feature_path_allowed_extensions.py::test_disallowed_extension_rejected",
+  "tests/test_feature_path_allowed_extensions.py::test_invalid_configuration[bad0]",
+  "tests/test_feature_path_allowed_extensions.py::test_invalid_configuration[bad1]",
+  "tests/test_feature_path_allowed_extensions.py::test_invalid_configuration[bad2]",
+  "tests/test_feature_path_allowed_extensions.py::test_invalid_configuration[bad3]",
+  "tests/test_feature_path_allowed_extensions.py::test_multi_part_extension",
+  "tests/test_feature_path_allowed_extensions.py::test_name_follows_path_kind",
+  "tests/test_feature_path_allowed_extensions.py::test_path_type_and_pathlike_input"
+]

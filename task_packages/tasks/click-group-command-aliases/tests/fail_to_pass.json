@@ -1,0 +1,15 @@
+[
+  "tests/test_feature_group_command_aliases.py::test_add_command_accepts_aliases",
+  "tests/test_feature_group_command_aliases.py::test_alias_already_taken",
+  "tests/test_feature_group_command_aliases.py::test_alias_conflicts_with_command_name",
+  "tests/test_feature_group_command_aliases.py::test_alias_equal_to_own_name_rejected",
+  "tests/test_feature_group_command_aliases.py::test_alias_help_uses_canonical_name",
+  "tests/test_feature_group_command_aliases.py::test_alias_in_chain_mode",
+  "tests/test_feature_group_command_aliases.py::test_alias_invokes_command",
+  "tests/test_feature_group_command_aliases.py::test_alias_with_token_normalize_func",
+  "tests/test_feature_group_command_aliases.py::test_aliases_not_listed",
+  "tests/test_feature_group_command_aliases.py::test_canonical_name_reported",
+  "tests/test_feature_group_command_aliases.py::test_command_name_shadowing_alias_rejected",
+  "tests/test_feature_group_command_aliases.py::test_string_alias_is_single_name",
+  "tests/test_feature_group_command_aliases.py::test_unknown_name_still_errors"
+]

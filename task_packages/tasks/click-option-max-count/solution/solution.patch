@@ -1,0 +1,55 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2530,6 +2530,7 @@
+         hidden: bool = False,
+         show_choices: bool = True,
+         show_envvar: bool = False,
++        max_count: t.Optional[int] = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -2608,6 +2609,18 @@
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if max_count is not None:
++            if not self.multiple:
++                raise TypeError("'max_count' is only valid with 'multiple=True'.")
++
++            if isinstance(max_count, bool) or not isinstance(max_count, int):
++                raise ValueError("'max_count' must be an integer.")
++
++            if max_count < 1:
++                raise ValueError("'max_count' must be at least 1.")
++
++        self.max_count: t.Optional[int] = max_count
++
+         if __debug__:
+             if self.nargs == -1:
+                 raise TypeError("nargs=-1 is not supported for options.")
+@@ -2629,6 +2642,24 @@
+ 
+                 if self.is_flag:
+                     raise TypeError("'count' is not valid with 'is_flag'.")
++
++    def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:
++        value = super().type_cast_value(ctx, value)
++
++        if (
++            self.max_count is not None
++            and value is not None
++            and len(value) > self.max_count
++        ):
++            raise BadParameter(
++                _("At most {max} values are allowed (got {count}).").format(
++                    max=self.max_count, count=len(value)
++                ),
++                ctx=ctx,
++                param=self,
++            )
++
++        return value
+ 
+     def to_info_dict(self) -> t.Dict[str, t.Any]:
+         info_dict = super().to_info_dict()

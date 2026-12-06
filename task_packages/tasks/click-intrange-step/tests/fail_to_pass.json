@@ -1,0 +1,16 @@
+[
+  "tests/test_feature_intrange_step.py::test_clamp_does_not_hide_off_grid_values",
+  "tests/test_feature_intrange_step.py::test_clamp_snaps_into_range",
+  "tests/test_feature_intrange_step.py::test_clamp_with_open_bounds",
+  "tests/test_feature_intrange_step.py::test_grid_origin_is_min",
+  "tests/test_feature_intrange_step.py::test_grid_origin_zero_without_min",
+  "tests/test_feature_intrange_step.py::test_invalid_step_rejected[-5]",
+  "tests/test_feature_intrange_step.py::test_invalid_step_rejected[0]",
+  "tests/test_feature_intrange_step.py::test_invalid_step_rejected[2.5]",
+  "tests/test_feature_intrange_step.py::test_invalid_step_rejected[5]",
+  "tests/test_feature_intrange_step.py::test_invalid_step_rejected[True]",
+  "tests/test_feature_intrange_step.py::test_off_grid_value_rejected",
+  "tests/test_feature_intrange_step.py::test_on_grid_values_accepted",
+  "tests/test_feature_intrange_step.py::test_range_checked_before_step",
+  "tests/test_feature_intrange_step.py::test_step_none_keeps_behaviour"
+]

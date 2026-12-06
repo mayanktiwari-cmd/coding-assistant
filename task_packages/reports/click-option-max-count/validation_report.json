@@ -1,0 +1,218 @@
+{
+  "package_id": "click-option-max-count",
+  "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+  "repo": "pallets/click",
+  "overall": "pass",
+  "mutation_kill_rate": 1.0,
+  "duration_sec": 6.23,
+  "generated_at": "2026-12-06T16:41:27.567837+00:00",
+  "gates": [
+    {
+      "name": "feature_tests_fail_on_base",
+      "status": "pass",
+      "evidence": {
+        "reward": 0.0,
+        "feature_passed": "0/11",
+        "regression_failures": [],
+        "error": null,
+        "expected_reward": 0.0,
+        "f2p_total": 11,
+        "feature_tests_passing_on_base": []
+      }
+    },
+    {
+      "name": "feature_tests_pass_with_patch",
+      "status": "pass",
+      "evidence": {
+        "reward": 1.0,
+        "feature_passed": "11/11",
+        "regression_failures": [],
+        "error": null,
+        "expected_reward": 1.0,
+        "failing_feature_tests": []
+      }
+    },
+    {
+      "name": "regression_existing_tests_pass",
+      "status": "pass",
+      "evidence": {
+        "pass_to_pass_total": 629,
+        "failing_before_patch": [],
+        "failing_after_patch": [],
+        "baseline_suite": {
+          "total": 650,
+          "passed": 627,
+          "skipped": 23,
+          "failed": 0
+        }
+      }
+    },
+    {
+      "name": "mutation_kill_rate",
+      "status": "pass",
+      "evidence": {
+        "kill_rate": 1.0,
+        "threshold": 0.8,
+        "mutants_injected": 7,
+        "mutants_killed": 7,
+        "invalid_mutants": 0,
+        "mutants": [
+          {
+            "mutant": "off_by_one",
+            "description": "the limit itself is rejected (>= instead of >)",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_max_count.py::test_checked_before_callback",
+              "tests/test_feature_option_max_count.py::test_counts_occurrences_for_nargs",
+              "tests/test_feature_option_max_count.py::test_up_to_limit_accepted"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "counts_flat_values",
+            "description": "nargs>1 options count individual values instead of occurrences",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_max_count.py::test_counts_occurrences_for_nargs"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "checked_after_callback",
+            "description": "the limit is checked after the user callback ran",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_max_count.py::test_checked_before_callback"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "non_multiple_allowed",
+            "description": "max_count accepted on single-value options",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_max_count.py::test_requires_multiple"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "zero_allowed",
+            "description": "max_count=0 accepted",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_max_count.py::test_invalid_max_count[0]"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "commandline_only",
+            "description": "values from environment variables are not limited",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_max_count.py::test_envvar_values_limited"
+            ],
+            "error": null
+          },
+          {
+            "mutant": "truncate_instead",
+            "description": "excess values are silently dropped",
+            "status": "killed",
+            "killed_by": [
+              "tests/test_feature_option_max_count.py::test_checked_before_callback",
+              "tests/test_feature_option_max_count.py::test_counts_occurrences_for_nargs",
+              "tests/test_feature_option_max_count.py::test_envvar_values_limited",
+              "tests/test_feature_option_max_count.py::test_over_limit_rejected"
+            ],
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "flakiness_5_runs",
+      "status": "pass",
+      "evidence": {
+        "runs": 5,
+        "distinct_outcome_sets": 1,
+        "flaky": 0,
+        "details": [
+          {
+            "shuffle_seed": 1,
+            "reward": 1.0,
+            "tests": 13
+          },
+          {
+            "shuffle_seed": 2,
+            "reward": 1.0,
+            "tests": 13
+          },
+          {
+            "shuffle_seed": 3,
+            "reward": 1.0,
+            "tests": 13
+          },
+          {
+            "shuffle_seed": 4,
+            "reward": 1.0,
+            "tests": 13
+          },
+          {
+            "shuffle_seed": 5,
+            "reward": 1.0,
+            "tests": 13
+          }
+        ]
+      }
+    },
+    {
+      "name": "spec_to_test_traceability",
+      "status": "pass",
+      "evidence": {
+        "requirements": 7,
+        "coverage": {
+          "R1": [
+            "test_up_to_limit_accepted",
+            "test_requires_multiple",
+            "test_invalid_max_count",
+            "test_attribute_and_default"
+          ],
+          "R2": [
+            "test_up_to_limit_accepted"
+          ],
+          "R3": [
+            "test_over_limit_rejected"
+          ],
+          "R4": [
+            "test_counts_occurrences_for_nargs"
+          ],
+          "R5": [
+            "test_envvar_values_limited"
+          ],
+          "R6": [
+            "test_checked_before_callback"
+          ],
+          "R7": [
+            "test_attribute_and_default"
+          ]
+        },
+        "uncovered_requirements": [],
+        "tests_without_requirement": [],
+        "unknown_requirement_refs": [],
+        "leaked_solution_lines": [],
+        "instruction_mentions_hidden_tests": []
+      }
+    },
+    {
+      "name": "over_specification_second_solution",
+      "status": "pass",
+      "evidence": {
+        "reward": 1.0,
+        "feature_passed": "11/11",
+        "regression_failures": [],
+        "error": null,
+        "failing_feature_tests": [],
+        "note": "independent implementation with a different design; failures indicate tests coupled to the reference internals"
+      }
+    }
+  ]
+}

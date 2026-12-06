@@ -1,0 +1,584 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskForge report · pallets/click</title><style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e4e4df;
+--ok:#1f7a4d;--ok-bg:#e6f4ec;--bad:#b42318;--bad-bg:#fdecea;--skip:#8a6d1d;--skip-bg:#fbf3dc;--accent:#2d5bd7}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--muted:#a3a29c;
+--line:#33332f;--ok:#5cc48f;--ok-bg:#16301f;--bad:#f27c6f;--bad-bg:#3a1b18;--skip:#e0c065;--skip-bg:#332b14;--accent:#8aa8ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:18px;margin:36px 0 12px}
+.sub{color:var(--muted);margin:0 0 28px}code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}td.num{font-variant-numeric:tabular-nums;text-align:right}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.pass{color:var(--ok);background:var(--ok-bg)}.fail,.error{color:var(--bad);background:var(--bad-bg)}
+.skip,.rejected{color:var(--skip);background:var(--skip-bg)}
+.dots{display:flex;gap:4px}.dot{width:12px;height:12px;border-radius:3px}
+.dot.pass{background:var(--ok)}.dot.fail{background:var(--bad)}.dot.skip{background:var(--skip)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 0}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:center}
+.body{padding:0 16px 16px}.gate{display:grid;grid-template-columns:240px 70px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.gate .ev{color:var(--muted);font-size:13px}.mut{font-size:13px;margin:2px 0}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;
+font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:420px;overflow:auto}
+a{color:var(--accent)}
+</style></head><body><main>
+<h1>TaskForge task packages</h1>
+<p class="sub"><code>pallets/click</code> @ <code>934813e4d421071a1b3db3973c02fe2721359a6e</code>
+8.1.8 · seed 42 · taskgen 1.0.0
+· 2026-12-06 16:41:33 UTC</p>
+<div class="stats">
+<div class="stat"><b>5/5</b><span>packages passing all 7 gates</span></div>
+<div class="stat"><b>100%</b><span>mean mutation kill rate</span></div>
+<div class="stat"><b>627</b><span>baseline tests passing (0 failing)</span></div>
+<div class="stat"><b>38.0s</b><span>pipeline wall time</span></div>
+</div>
+<h2>Tasks</h2>
+<table><thead><tr><th>Task</th><th>Kind</th><th>Difficulty</th><th>F2P</th><th>P2P</th>
+<th>Kill rate</th><th>Gates</th><th>Result</th></tr></thead><tbody><tr><td><b>Step (grid) constraint for click.IntRange</b><br><code>click-intrange-step</code></td><td>validation_rule</td><td>medium</td><td class='num'>14</td><td class='num'>630</td><td class='num'>100%</td><td><div class='dots'><span class="dot pass" title="Fail on base (nop = 0.0): pass"></span><span class="dot pass" title="Pass with patch (oracle = 1.0): pass"></span><span class="dot pass" title="Regression suite: pass"></span><span class="dot pass" title="Mutation testing: pass"></span><span class="dot pass" title="Flakiness (5 shuffled runs): pass"></span><span class="dot pass" title="Spec ↔ test traceability: pass"></span><span class="dot pass" title="Second solution passes: pass"></span></div></td><td><span class='pill pass'>pass</span></td></tr><tr><td><b>Mutually exclusive options with conflicts_with</b><br><code>click-option-conflicts-with</code></td><td>interaction</td><td>medium</td><td class='num'>10</td><td class='num'>629</td><td class='num'>100%</td><td><div class='dots'><span class="dot pass" title="Fail on base (nop = 0.0): pass"></span><span class="dot pass" title="Pass with patch (oracle = 1.0): pass"></span><span class="dot pass" title="Regression suite: pass"></span><span class="dot pass" title="Mutation testing: pass"></span><span class="dot pass" title="Flakiness (5 shuffled runs): pass"></span><span class="dot pass" title="Spec ↔ test traceability: pass"></span><span class="dot pass" title="Second solution passes: pass"></span></div></td><td><span class='pill pass'>pass</span></td></tr><tr><td><b>File extension allow-list for click.Path</b><br><code>click-path-allowed-extensions</code></td><td>new_parameter</td><td>easy</td><td class='num'>15</td><td class='num'>629</td><td class='num'>100%</td><td><div class='dots'><span class="dot pass" title="Fail on base (nop = 0.0): pass"></span><span class="dot pass" title="Pass with patch (oracle = 1.0): pass"></span><span class="dot pass" title="Regression suite: pass"></span><span class="dot pass" title="Mutation testing: pass"></span><span class="dot pass" title="Flakiness (5 shuffled runs): pass"></span><span class="dot pass" title="Spec ↔ test traceability: pass"></span><span class="dot pass" title="Second solution passes: pass"></span></div></td><td><span class='pill pass'>pass</span></td></tr><tr><td><b>Subcommand aliases for click groups</b><br><code>click-group-command-aliases</code></td><td>dispatch</td><td>medium</td><td class='num'>13</td><td class='num'>629</td><td class='num'>100%</td><td><div class='dots'><span class="dot pass" title="Fail on base (nop = 0.0): pass"></span><span class="dot pass" title="Pass with patch (oracle = 1.0): pass"></span><span class="dot pass" title="Regression suite: pass"></span><span class="dot pass" title="Mutation testing: pass"></span><span class="dot pass" title="Flakiness (5 shuffled runs): pass"></span><span class="dot pass" title="Spec ↔ test traceability: pass"></span><span class="dot pass" title="Second solution passes: pass"></span></div></td><td><span class='pill pass'>pass</span></td></tr><tr><td><b>Occurrence limit for multiple-value options</b><br><code>click-option-max-count</code></td><td>limit_rule</td><td>easy</td><td class='num'>11</td><td class='num'>629</td><td class='num'>100%</td><td><div class='dots'><span class="dot pass" title="Fail on base (nop = 0.0): pass"></span><span class="dot pass" title="Pass with patch (oracle = 1.0): pass"></span><span class="dot pass" title="Regression suite: pass"></span><span class="dot pass" title="Mutation testing: pass"></span><span class="dot pass" title="Flakiness (5 shuffled runs): pass"></span><span class="dot pass" title="Spec ↔ test traceability: pass"></span><span class="dot pass" title="Second solution passes: pass"></span></div></td><td><span class='pill pass'>pass</span></td></tr></tbody></table>
+<h2>Validation details</h2><details><summary><span class='pill pass'>pass</span>Step (grid) constraint for click.IntRange<code style='color:var(--muted)'>tasks/click-intrange-step</code></summary><div class='body'><div class='gate'><div>Fail on base (nop = 0.0)</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 0.0 (expected 0.0), feature tests passing 0/14</div></div><div class='gate'><div>Pass with patch (oracle = 1.0)</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 1.0 (expected 1.0), feature tests passing 14/14</div></div><div class='gate'><div>Regression suite</div><div><span class='pill pass'>pass</span></div><div class='ev'>630 pass-to-pass tests · failing before: 0 · after: 0</div></div><div class='gate'><div>Mutation testing</div><div><span class='pill pass'>pass</span></div><div class='ev'>7/7 killed (kill rate 100%, threshold 80%)<div class="mut"><span class="pill pass">killed</span> <code>base_always_zero</code> — grid origin ignores min</div><div class="mut"><span class="pill pass">killed</span> <code>no_clamp_snapping</code> — clamped values are not moved onto the grid</div><div class="mut"><span class="pill pass">killed</span> <code>high_clamp_rounds_up</code> — values clamped at max are rounded up (outside the range)</div><div class="mut"><span class="pill pass">killed</span> <code>no_step_validation</code> — invalid step values are accepted</div><div class="mut"><span class="pill pass">killed</span> <code>bool_step_accepted</code> — True is accepted as step=1</div><div class="mut"><span class="pill pass">killed</span> <code>clamp_hides_offgrid</code> — in-range off-grid values are silently snapped when clamp=True</div><div class="mut"><span class="pill pass">killed</span> <code>generic_message</code> — error message lacks the grid description</div></div></div><div class='gate'><div>Flakiness (5 shuffled runs)</div><div><span class='pill pass'>pass</span></div><div class='ev'>5 shuffled runs · distinct outcome sets: 1</div></div><div class='gate'><div>Spec ↔ test traceability</div><div><span class='pill pass'>pass</span></div><div class='ev'>R1: 2 tests · R2: 5 tests · R3: 1 test · R4: 3 tests · R5: 1 test · R6: 1 test · no leakage</div></div><div class='gate'><div>Second solution passes</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 1.0 (expected 1.0), feature tests passing 14/14</div></div><h3>instruction.md <small>(the only file the agent sees)</small></h3><pre># Step (grid) constraint for click.IntRange
+
+You are working in a checkout of `pallets/click` (version unknown) located at `/repo`, at commit `934813e4d421071a1b3db3973c02fe2721359a6e`. Implement the feature described below in the library source code.
+
+## Background
+
+Numeric options frequently only make sense on a grid: percentages in steps of 5, ports in blocks of 10, page sizes in multiples of 25. `click.IntRange` should support an optional `step` so that only values reachable from the lower bound in whole steps are accepted, and so that clamping lands on a valid grid value.
+
+## Public interface
+
+```python
+click.IntRange(min=None, max=None, min_open=False, max_open=False, clamp=False, step=None)
+```
+The new `step` argument is keyword-compatible with the existing positional order; the value is stored on
+the instance as `.step`.
+
+## Requirements
+
+- **R1.** `click.IntRange` accepts a `step` argument (default `None`) and exposes it as the `step` attribute. With `step=None` behaviour is unchanged.
+- **R2.** With a step, a value is valid only if it passes the normal range check and `(value - origin)` is a multiple of `step`, where the origin is `min` when a minimum is set and `0` otherwise. The normal out-of-range error takes precedence over the step error.
+- **R3.** An in-range value that is not on the grid fails with the parameter error message `&lt;value&gt; is not a valid step: expected &lt;origin&gt; plus a multiple of &lt;step&gt;.` (usage error, exit code 2 on the command line).
+- **R4.** With `clamp=True`, a value outside the range is clamped to the nearest grid value that lies inside the range (honouring `min_open`/`max_open`): values below the range move up to the smallest valid value, values above move down to the largest valid value. Off-grid values that are already inside the range still fail as in R3.
+- **R5.** `step` must be a positive `int`; `0`, negatives, floats, strings and booleans raise `ValueError` when the type is constructed.
+- **R6.** `FloatRange`, `repr()`, help/metavar output and `to_info_dict()` are unchanged.
+
+## Out of scope
+
+- A step for `FloatRange` is not required.
+- Ranges that contain no grid value at all need no special handling.
+
+## Constraints
+
+- All existing behaviour not mentioned above must stay the same; the existing test suite must keep passing.
+- Do not modify or delete existing tests. Your change will be checked with additional hidden tests that exercise the requirements above.
+- Use only the Python standard library and the project&#x27;s existing dependencies.
+</pre><h3>solution/solution.patch</h3><pre>diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -530,6 +530,57 @@
+     &quot;&quot;&quot;
+ 
+     name = &quot;integer range&quot;
++
++    def __init__(
++        self,
++        min: t.Optional[float] = None,
++        max: t.Optional[float] = None,
++        min_open: bool = False,
++        max_open: bool = False,
++        clamp: bool = False,
++        step: t.Optional[int] = None,
++    ) -&gt; None:
++        super().__init__(
++            min=min, max=max, min_open=min_open, max_open=max_open, clamp=clamp
++        )
++
++        if step is not None and (
++            isinstance(step, bool) or not isinstance(step, int) or step &lt; 1
++        ):
++            raise ValueError(&quot;&#x27;step&#x27; must be a positive integer.&quot;)
++
++        self.step = step
++
++    def convert(
++        self, value: t.Any, param: t.Optional[&quot;Parameter&quot;], ctx: t.Optional[&quot;Context&quot;]
++    ) -&gt; t.Any:
++        number = IntParamType.convert(self, value, param, ctx)
++        rv = super().convert(value, param, ctx)
++
++        if self.step is None:
++            return rv
++
++        base = self.min if self.min is not None else 0
++        offset = (rv - base) % self.step
++
++        if not offset:
++            return rv
++
++        if rv != number:
++            # The value was clamped onto a range boundary; move it to the
++            # nearest grid value that is still inside the range.
++            if number &lt; rv:
++                return rv + (self.step - offset)
++
++            return rv - offset
++
++        self.fail(
++            _(&quot;{value} is not a valid step: expected {base} plus a multiple of {step}.&quot;).format(
++                value=rv, base=base, step=self.step
++            ),
++            param,
++            ctx,
++        )
+ 
+     def _clamp(  # type: ignore
+         self, bound: int, dir: &quot;te.Literal[1, -1]&quot;, open: bool
+</pre></div></details><details><summary><span class='pill pass'>pass</span>Mutually exclusive options with conflicts_with<code style='color:var(--muted)'>tasks/click-option-conflicts-with</code></summary><div class='body'><div class='gate'><div>Fail on base (nop = 0.0)</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 0.0 (expected 0.0), feature tests passing 0/10</div></div><div class='gate'><div>Pass with patch (oracle = 1.0)</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 1.0 (expected 1.0), feature tests passing 10/10</div></div><div class='gate'><div>Regression suite</div><div><span class='pill pass'>pass</span></div><div class='ev'>629 pass-to-pass tests · failing before: 0 · after: 0</div></div><div class='gate'><div>Mutation testing</div><div><span class='pill pass'>pass</span></div><div class='ev'>7/7 killed (kill rate 100%, threshold 80%)<div class="mut"><span class="pill pass">killed</span> <code>checks_ctx_params</code> — conflict detected via already-processed ctx.params (order dependent, counts defaults)</div><div class="mut"><span class="pill pass">killed</span> <code>ignores_own_presence</code> — raises even when the declaring option itself was not given</div><div class="mut"><span class="pill pass">killed</span> <code>string_split_into_chars</code> — a single string is iterated character by character</div><div class="mut"><span class="pill pass">killed</span> <code>self_conflict_allowed</code> — no ValueError when an option lists itself</div><div class="mut"><span class="pill pass">killed</span> <code>only_first_name_checked</code> — only the first entry of conflicts_with is enforced</div><div class="mut"><span class="pill pass">killed</span> <code>message_without_other</code> — error message does not name the other option</div><div class="mut"><span class="pill pass">killed</span> <code>warn_instead_of_fail</code> — conflict only prints a warning and continues</div></div></div><div class='gate'><div>Flakiness (5 shuffled runs)</div><div><span class='pill pass'>pass</span></div><div class='ev'>5 shuffled runs · distinct outcome sets: 1</div></div><div class='gate'><div>Spec ↔ test traceability</div><div><span class='pill pass'>pass</span></div><div class='ev'>R1: 2 tests · R2: 2 tests · R3: 1 test · R4: 2 tests · R5: 1 test · R6: 1 test · R7: 1 test · no leakage</div></div><div class='gate'><div>Second solution passes</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 1.0 (expected 1.0), feature tests passing 10/10</div></div><h3>instruction.md <small>(the only file the agent sees)</small></h3><pre># Mutually exclusive options with conflicts_with
+
+You are working in a checkout of `pallets/click` (version unknown) located at `/repo`, at commit `934813e4d421071a1b3db3973c02fe2721359a6e`. Implement the feature described below in the library source code.
+
+## Background
+
+Many CLIs have options that must not be combined, such as `--json` and `--csv` output modes. Today every Click user writes ad-hoc callbacks for this. Click options should be able to declare which other parameters they cannot be combined with, and Click should reject such invocations with a clear usage error.
+
+## Public interface
+
+```python
+click.Option(param_decls, ..., conflicts_with=None)
+@click.option(&quot;--json&quot;, &quot;as_json&quot;, is_flag=True, conflicts_with=[&quot;as_csv&quot;])
+```
+`conflicts_with` names other parameters by their Python parameter name (`param.name`), either as a
+single string or a sequence of strings. The normalised value is available as `option.conflicts_with`
+(a tuple-like sequence of names, empty when not set).
+
+## Requirements
+
+- **R1.** `click.Option` (and therefore `@click.option`) accepts a `conflicts_with` keyword: `None` (default), a single parameter name, or a sequence of names. The option exposes the names as `option.conflicts_with`, a sequence that is empty when nothing was declared.
+- **R2.** If an option and any parameter it conflicts with are both given on the command line, the command fails with a usage error (exit code 2) and the message `Option &#x27;&lt;this option&gt;&#x27; cannot be used together with &#x27;&lt;other option&gt;&#x27;.`, where each option is shown by its first declared flag (e.g. `--json`). The command callback is not invoked.
+- **R3.** A conflict declared on only one of the two options is enforced regardless of the order in which they appear on the command line.
+- **R4.** Only explicit command-line usage counts. Values that come from defaults, `default_map` or environment variables never trigger a conflict.
+- **R5.** Using only one of the conflicting options (or none) behaves exactly as before; parsed values are unchanged.
+- **R6.** Declaring an option as conflicting with its own name raises `ValueError` when the option is constructed.
+- **R7.** When several names are listed, combining the option with any one of them is a conflict.
+
+## Out of scope
+
+- Validating that the listed names exist on the command is not required (unknown names are simply never present).
+- Showing conflicts in `--help` output is not required.
+- `to_info_dict()` output must not change.
+
+## Constraints
+
+- All existing behaviour not mentioned above must stay the same; the existing test suite must keep passing.
+- Do not modify or delete existing tests. Your change will be checked with additional hidden tests that exercise the requirements above.
+- Use only the Python standard library and the project&#x27;s existing dependencies.
+</pre><h3>solution/solution.patch</h3><pre>diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2530,6 +2530,7 @@
+         hidden: bool = False,
+         show_choices: bool = True,
+         show_envvar: bool = False,
++        conflicts_with: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+         **attrs: t.Any,
+     ) -&gt; None:
+         if help:
+@@ -2608,6 +2609,18 @@
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if conflicts_with is None:
++            conflicts_with = ()
++        elif isinstance(conflicts_with, str):
++            conflicts_with = (conflicts_with,)
++
++        self.conflicts_with: t.Tuple[str, ...] = tuple(conflicts_with)
++
++        if self.name is not None and self.name in self.conflicts_with:
++            raise ValueError(
++                f&quot;Option {self.name!r} cannot conflict with itself.&quot;
++            )
++
+         if __debug__:
+             if self.nargs == -1:
+                 raise TypeError(&quot;nargs=-1 is not supported for options.&quot;)
+@@ -2629,6 +2642,32 @@
+ 
+                 if self.is_flag:
+                     raise TypeError(&quot;&#x27;count&#x27; is not valid with &#x27;is_flag&#x27;.&quot;)
++
++    def handle_parse_result(
++        self, ctx: Context, opts: t.Mapping[str, t.Any], args: t.List[str]
++    ) -&gt; t.Tuple[t.Any, t.List[str]]:
++        if self.conflicts_with and self.name in opts and not ctx.resilient_parsing:
++            for other_name in self.conflicts_with:
++                if other_name not in opts:
++                    continue
++
++                other_label = other_name
++
++                for param in ctx.command.get_params(ctx):
++                    if param.name == other_name:
++                        other_label = (
++                            param.opts[0] if isinstance(param, Option) else
++                            param.human_readable_name
++                        )
++                        break
++
++                ctx.fail(
++                    _(&quot;Option {name!r} cannot be used together with {other!r}.&quot;).format(
++                        name=self.opts[0], other=other_label
++                    )
++                )
++
++        return super().handle_parse_result(ctx, opts, args)
+ 
+     def to_info_dict(self) -&gt; t.Dict[str, t.Any]:
+         info_dict = super().to_info_dict()
+</pre></div></details><details><summary><span class='pill pass'>pass</span>File extension allow-list for click.Path<code style='color:var(--muted)'>tasks/click-path-allowed-extensions</code></summary><div class='body'><div class='gate'><div>Fail on base (nop = 0.0)</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 0.0 (expected 0.0), feature tests passing 0/15</div></div><div class='gate'><div>Pass with patch (oracle = 1.0)</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 1.0 (expected 1.0), feature tests passing 15/15</div></div><div class='gate'><div>Regression suite</div><div><span class='pill pass'>pass</span></div><div class='ev'>629 pass-to-pass tests · failing before: 0 · after: 0</div></div><div class='gate'><div>Mutation testing</div><div><span class='pill pass'>pass</span></div><div class='ev'>8/8 killed (kill rate 100%, threshold 80%)<div class="mut"><span class="pill pass">killed</span> <code>case_sensitive</code> — extension comparison is case-sensitive</div><div class="mut"><span class="pill pass">killed</span> <code>single_suffix_only</code> — multi-part extensions such as .tar.gz are not supported</div><div class="mut"><span class="pill pass">killed</span> <code>dotfile_counts</code> — a file named exactly like the extension is accepted</div><div class="mut"><span class="pill pass">killed</span> <code>directories_checked</code> — existing directories are also required to have an extension</div><div class="mut"><span class="pill pass">killed</span> <code>no_config_validation</code> — extensions without a leading dot are accepted</div><div class="mut"><span class="pill pass">killed</span> <code>empty_list_allowed</code> — an empty extension list silently rejects everything</div><div class="mut"><span class="pill pass">killed</span> <code>only_existing_files</code> — the check is skipped for paths that do not exist</div><div class="mut"><span class="pill pass">killed</span> <code>message_lists_nothing</code> — error message omits the allowed extensions</div></div></div><div class='gate'><div>Flakiness (5 shuffled runs)</div><div><span class='pill pass'>pass</span></div><div class='ev'>5 shuffled runs · distinct outcome sets: 1</div></div><div class='gate'><div>Spec ↔ test traceability</div><div><span class='pill pass'>pass</span></div><div class='ev'>R1: 2 tests · R2: 5 tests · R3: 2 tests · R4: 1 test · R5: 2 tests · R6: 1 test · R7: 1 test · no leakage</div></div><div class='gate'><div>Second solution passes</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 1.0 (expected 1.0), feature tests passing 15/15</div></div><h3>instruction.md <small>(the only file the agent sees)</small></h3><pre># File extension allow-list for click.Path
+
+You are working in a checkout of `pallets/click` (version unknown) located at `/repo`, at commit `934813e4d421071a1b3db3973c02fe2721359a6e`. Implement the feature described below in the library source code.
+
+## Background
+
+Commands that read or write specific file formats (CSV exports, JSON configs, tarballs) currently have to validate extensions in their own callbacks. `click.Path` should accept an allow-list of file extensions and reject other file names with a clear usage error.
+
+## Public interface
+
+```python
+click.Path(..., executable=False, allowed_extensions=None)
+```
+`allowed_extensions` is `None`, a single extension string, or a sequence of extension strings such as
+`[&quot;.csv&quot;, &quot;.tsv&quot;]` or `[&quot;.tar.gz&quot;]`. The normalised tuple is exposed as `path_type.allowed_extensions`
+(`None` when unset).
+
+## Requirements
+
+- **R1.** `click.Path` accepts a new keyword argument `allowed_extensions` (default `None`). The normalised value is available as the `allowed_extensions` attribute: `None`, or a tuple of lower-cased extensions in the order given. A single string counts as one extension.
+- **R2.** A value is accepted when its final path component ends with one of the extensions, compared case-insensitively. Multi-part extensions such as `.tar.gz` work. A file name that consists only of the extension (e.g. `.env` for `[&quot;.env&quot;]`) does not count as having that extension. `pathlib.Path` and other path-like inputs are supported, and `path_type` conversion still applies.
+- **R3.** Other values fail with the parameter error `&lt;Kind&gt; &#x27;&lt;value&gt;&#x27; does not have an allowed extension (&lt;ext1&gt;, &lt;ext2&gt;, ...).` where `&lt;Kind&gt;` is the type&#x27;s existing name in title case (`Path`, `File` or `Directory`) and the extensions are listed in normalised form, joined by `, `.
+- **R4.** The check applies whether or not the path exists and regardless of the `exists` flag.
+- **R5.** Paths that are existing directories, and `-` when `allow_dash=True`, are not subject to the extension check.
+- **R6.** Invalid configuration raises `ValueError` at construction: an empty sequence, a non-string entry, or an entry that does not start with `.` or is just `.`.
+- **R7.** With `allowed_extensions=None` all existing behaviour, messages and `to_info_dict()` output are unchanged.
+
+## Out of scope
+
+- Content sniffing / MIME detection is not required.
+- Shell completion filtering by extension is not required.
+
+## Constraints
+
+- All existing behaviour not mentioned above must stay the same; the existing test suite must keep passing.
+- Do not modify or delete existing tests. Your change will be checked with additional hidden tests that exercise the requirements above.
+- Use only the Python standard library and the project&#x27;s existing dependencies.
+</pre><h3>solution/solution.patch</h3><pre>diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -811,6 +811,7 @@
+         allow_dash: bool = False,
+         path_type: t.Optional[t.Type[t.Any]] = None,
+         executable: bool = False,
++        allowed_extensions: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+     ):
+         self.exists = exists
+         self.file_okay = file_okay
+@@ -821,6 +822,27 @@
+         self.resolve_path = resolve_path
+         self.allow_dash = allow_dash
+         self.type = path_type
++
++        if isinstance(allowed_extensions, str):
++            allowed_extensions = (allowed_extensions,)
++
++        if allowed_extensions is not None:
++            normalized = []
++
++            for ext in allowed_extensions:
++                if not isinstance(ext, str) or not ext.startswith(&quot;.&quot;) or ext == &quot;.&quot;:
++                    raise ValueError(
++                        f&quot;Invalid extension {ext!r}: extensions must start with &#x27;.&#x27;.&quot;
++                    )
++
++                normalized.append(ext.lower())
++
++            if not normalized:
++                raise ValueError(&quot;&#x27;allowed_extensions&#x27; must not be empty.&quot;)
++
++            self.allowed_extensions: t.Optional[t.Tuple[str, ...]] = tuple(normalized)
++        else:
++            self.allowed_extensions = None
+ 
+         if self.file_okay and not self.dir_okay:
+             self.name: str = _(&quot;file&quot;)
+@@ -865,6 +887,26 @@
+         is_dash = self.file_okay and self.allow_dash and rv in (b&quot;-&quot;, &quot;-&quot;)
+ 
+         if not is_dash:
++            if self.allowed_extensions is not None and not os.path.isdir(rv):
++                basename = os.path.basename(os.fsdecode(rv)).lower()
++
++                if not any(
++                    basename.endswith(ext) and len(basename) &gt; len(ext)
++                    for ext in self.allowed_extensions
++                ):
++                    self.fail(
++                        _(
++                            &quot;{name} {filename!r} does not have an allowed&quot;
++                            &quot; extension ({extensions}).&quot;
++                        ).format(
++                            name=self.name.title(),
++                            filename=format_filename(value),
++                            extensions=&quot;, &quot;.join(self.allowed_extensions),
++                        ),
++                        param,
++                        ctx,
++                    )
++
+             if self.resolve_path:
+                 # os.path.realpath doesn&#x27;t resolve symlinks on Windows
+                 # until Python 3.8. Use pathlib for now.
+</pre></div></details><details><summary><span class='pill pass'>pass</span>Subcommand aliases for click groups<code style='color:var(--muted)'>tasks/click-group-command-aliases</code></summary><div class='body'><div class='gate'><div>Fail on base (nop = 0.0)</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 0.0 (expected 0.0), feature tests passing 0/13</div></div><div class='gate'><div>Pass with patch (oracle = 1.0)</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 1.0 (expected 1.0), feature tests passing 13/13</div></div><div class='gate'><div>Regression suite</div><div><span class='pill pass'>pass</span></div><div class='ev'>629 pass-to-pass tests · failing before: 0 · after: 0</div></div><div class='gate'><div>Mutation testing</div><div><span class='pill pass'>pass</span></div><div class='ev'>7/7 killed (kill rate 100%, threshold 80%)<div class="mut"><span class="pill pass">killed</span> <code>alias_lookup_removed</code> — get_command ignores aliases</div><div class="mut"><span class="pill pass">killed</span> <code>alias_name_leaks</code> — resolve_command reports the alias instead of the canonical name</div><div class="mut"><span class="pill pass">killed</span> <code>no_conflict_check</code> — aliases that shadow command names are accepted</div><div class="mut"><span class="pill pass">killed</span> <code>alias_stealing_allowed</code> — an alias can be re-assigned to a different command</div><div class="mut"><span class="pill pass">killed</span> <code>decorator_drops_aliases</code> — Group.command() ignores the aliases keyword</div><div class="mut"><span class="pill pass">killed</span> <code>aliases_listed</code> — aliases are reported by list_commands / help</div><div class="mut"><span class="pill pass">killed</span> <code>string_alias_split</code> — a plain string is treated as a sequence of one-letter aliases</div></div></div><div class='gate'><div>Flakiness (5 shuffled runs)</div><div><span class='pill pass'>pass</span></div><div class='ev'>5 shuffled runs · distinct outcome sets: 1</div></div><div class='gate'><div>Spec ↔ test traceability</div><div><span class='pill pass'>pass</span></div><div class='ev'>R1: 2 tests · R2: 2 tests · R3: 3 tests · R4: 1 test · R5: 4 tests · R6: 1 test · R7: 1 test · no leakage</div></div><div class='gate'><div>Second solution passes</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 1.0 (expected 1.0), feature tests passing 13/13</div></div><h3>instruction.md <small>(the only file the agent sees)</small></h3><pre># Subcommand aliases for click groups
+
+You are working in a checkout of `pallets/click` (version unknown) located at `/repo`, at commit `934813e4d421071a1b3db3973c02fe2721359a6e`. Implement the feature described below in the library source code.
+
+## Background
+
+CLI users often want short alternative names for frequently used subcommands (for example `ls` for `list-items`). Click groups should let developers register aliases for a subcommand so that invoking any alias runs the same command, while help output, the invoked subcommand name and introspection keep using the canonical name.
+
+## Public interface
+
+```python
+@group.command(aliases=[&quot;ls&quot;, &quot;l&quot;])          # new keyword on Group.command()
+def list_items(): ...
+
+group.add_command(cmd, name=None, aliases=None)  # new keyword-capable parameter
+```
+`aliases` is a sequence of strings; a single plain string is treated as one alias.
+
+## Requirements
+
+- **R1.** `Group.command()` accepts an `aliases` keyword. Invoking the group with any alias runs the same command as its canonical name, including in `chain=True` groups.
+- **R2.** `Group.add_command(cmd, name=None, aliases=None)` accepts aliases too. A plain string passed as `aliases` is one alias (it is not split into characters). Registering the same command object under several names, each with its own aliases, works.
+- **R3.** When a command is invoked through an alias, the canonical (registered) name is used everywhere downstream: `ctx.invoked_subcommand` on the parent, `info_name` of the sub-context and therefore the usage line in the subcommand&#x27;s `--help`.
+- **R4.** Aliases are not commands of their own: `Group.list_commands()` returns only canonical names and the group&#x27;s help listing does not show aliases as separate entries.
+- **R5.** Conflicts raise `ValueError` at registration time: an alias equal to the command&#x27;s own name, an alias equal to an existing command name, an alias already assigned to a different command, or registering a command whose name is already used as an alias.
+- **R6.** Alias lookup honours the context&#x27;s `token_normalize_func` the same way command names do (e.g. a lower-casing normaliser makes `LS` resolve the `ls` alias).
+- **R7.** Names that are neither commands nor aliases still fail with the existing `No such command &#x27;&lt;name&gt;&#x27;.` usage error (exit code 2).
+
+## Out of scope
+
+- Aliases for `Group.group()` sub-groups and for `CommandCollection` are not required.
+- Showing aliases inside the help text is not required.
+- Shell completion of aliases is not required.
+
+## Constraints
+
+- All existing behaviour not mentioned above must stay the same; the existing test suite must keep passing.
+- Do not modify or delete existing tests. Your change will be checked with additional hidden tests that exercise the requirements above.
+- Use only the Python standard library and the project&#x27;s existing dependencies.
+</pre><h3>solution/solution.patch</h3><pre>diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1841,15 +1841,56 @@
+         #: The registered subcommands by their exported names.
+         self.commands: t.MutableMapping[str, Command] = commands
+ 
+-    def add_command(self, cmd: Command, name: t.Optional[str] = None) -&gt; None:
++        #: Maps alias names to the canonical names in :attr:`commands`.
++        self._aliases: t.Dict[str, str] = {}
++
++    def add_command(
++        self,
++        cmd: Command,
++        name: t.Optional[str] = None,
++        aliases: t.Optional[t.Sequence[str]] = None,
++    ) -&gt; None:
+         &quot;&quot;&quot;Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
++
++        :param aliases: Alternative names that also invoke the command.
++
++        .. versionchanged:: 8.2
++            Added the ``aliases`` parameter.
+         &quot;&quot;&quot;
+         name = name or cmd.name
+         if name is None:
+             raise TypeError(&quot;Command has no name.&quot;)
+         _check_multicommand(self, name, cmd, register=True)
++
++        if isinstance(aliases, str):
++            aliases = [aliases]
++
++        alias_list = list(aliases or ())
++
++        if name in self._aliases:
++            raise ValueError(
++                f&quot;Cannot register command {name!r}: the name is already used as&quot;
++                f&quot; an alias of {self._aliases[name]!r}.&quot;
++            )
++
++        for alias in alias_list:
++            if alias == name or alias in self.commands:
++                raise ValueError(
++                    f&quot;Alias {alias!r} conflicts with an existing command name.&quot;
++                )
++
++            owner = self._aliases.get(alias)
++
++            if owner is not None and owner != name:
++                raise ValueError(
++                    f&quot;Alias {alias!r} is already used by command {owner!r}.&quot;
++                )
++
+         self.commands[name] = cmd
++
++        for alias in alias_list:
++            self._aliases[alias] = name
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -&gt; Command: ...
+@@ -1890,9 +1931,11 @@
+         if self.command_class and kwargs.get(&quot;cls&quot;) is None:
+             kwargs[&quot;cls&quot;] = self.command_class
+ 
++        aliases = kwargs.pop(&quot;aliases&quot;, None)
++
+         def decorator(f: t.Callable[..., t.Any]) -&gt; Command:
+             cmd: Command = command(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, aliases=aliases)
+             return cmd
+ 
+         if func is not None:
+@@ -1953,7 +1996,26 @@
+         return decorator
+ 
+     def get_command(self, ctx: Context, cmd_name: str) -&gt; t.Optional[Command]:
+-        return self.commands.get(cmd_name)
++        cmd = self.commands.get(cmd_name)
++
++        if cmd is None and cmd_name in self._aliases:
++            cmd = self.commands.get(self._aliases[cmd_name])
++
++        return cmd
++
++    def resolve_command(
++        self, ctx: Context, args: t.List[str]
++    ) -&gt; t.Tuple[t.Optional[str], t.Optional[Command], t.List[str]]:
++        cmd_name, cmd, rest = super().resolve_command(ctx, args)
++
++        if (
++            cmd_name is not None
++            and cmd_name not in self.commands
++            and cmd_name in self._aliases
++        ):
++            cmd_name = self._aliases[cmd_name]
++
++        return cmd_name, cmd, rest
+ 
+     def list_commands(self, ctx: Context) -&gt; t.List[str]:
+         return sorted(self.commands)
+</pre></div></details><details><summary><span class='pill pass'>pass</span>Occurrence limit for multiple-value options<code style='color:var(--muted)'>tasks/click-option-max-count</code></summary><div class='body'><div class='gate'><div>Fail on base (nop = 0.0)</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 0.0 (expected 0.0), feature tests passing 0/11</div></div><div class='gate'><div>Pass with patch (oracle = 1.0)</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 1.0 (expected 1.0), feature tests passing 11/11</div></div><div class='gate'><div>Regression suite</div><div><span class='pill pass'>pass</span></div><div class='ev'>629 pass-to-pass tests · failing before: 0 · after: 0</div></div><div class='gate'><div>Mutation testing</div><div><span class='pill pass'>pass</span></div><div class='ev'>7/7 killed (kill rate 100%, threshold 80%)<div class="mut"><span class="pill pass">killed</span> <code>off_by_one</code> — the limit itself is rejected (&gt;= instead of &gt;)</div><div class="mut"><span class="pill pass">killed</span> <code>counts_flat_values</code> — nargs&gt;1 options count individual values instead of occurrences</div><div class="mut"><span class="pill pass">killed</span> <code>checked_after_callback</code> — the limit is checked after the user callback ran</div><div class="mut"><span class="pill pass">killed</span> <code>non_multiple_allowed</code> — max_count accepted on single-value options</div><div class="mut"><span class="pill pass">killed</span> <code>zero_allowed</code> — max_count=0 accepted</div><div class="mut"><span class="pill pass">killed</span> <code>commandline_only</code> — values from environment variables are not limited</div><div class="mut"><span class="pill pass">killed</span> <code>truncate_instead</code> — excess values are silently dropped</div></div></div><div class='gate'><div>Flakiness (5 shuffled runs)</div><div><span class='pill pass'>pass</span></div><div class='ev'>5 shuffled runs · distinct outcome sets: 1</div></div><div class='gate'><div>Spec ↔ test traceability</div><div><span class='pill pass'>pass</span></div><div class='ev'>R1: 4 tests · R2: 1 test · R3: 1 test · R4: 1 test · R5: 1 test · R6: 1 test · R7: 1 test · no leakage</div></div><div class='gate'><div>Second solution passes</div><div><span class='pill pass'>pass</span></div><div class='ev'>reward 1.0 (expected 1.0), feature tests passing 11/11</div></div><h3>instruction.md <small>(the only file the agent sees)</small></h3><pre># Occurrence limit for multiple-value options
+
+You are working in a checkout of `pallets/click` (version unknown) located at `/repo`, at commit `934813e4d421071a1b3db3973c02fe2721359a6e`. Implement the feature described below in the library source code.
+
+## Background
+
+Options declared with `multiple=True` accept an unbounded number of occurrences. Many tools need an upper bound (at most three `--tag` labels, at most two `--mirror` hosts). Click options should support declaring that bound and enforce it with a standard usage error.
+
+## Public interface
+
+```python
+click.Option(param_decls, ..., multiple=True, max_count=None)
+@click.option(&quot;--tag&quot;, multiple=True, max_count=3)
+```
+The limit is exposed as `option.max_count` (`None` when unlimited).
+
+## Requirements
+
+- **R1.** `click.Option` accepts a `max_count` keyword (default `None`), exposed as the `max_count` attribute. It is only valid together with `multiple=True`; otherwise construction raises `TypeError`. A value that is not an `int` (booleans included) or is smaller than 1 raises `ValueError`.
+- **R2.** When the option is given at most `max_count` times the parsed value is exactly what it would be without the limit.
+- **R3.** When it is given more often, parameter processing fails with a `BadParameter` whose message is `At most &lt;max_count&gt; values are allowed (got &lt;n&gt;).`; on the command line this is the usual `Invalid value for &#x27;&lt;opt&gt;&#x27;: ...` usage error with exit code 2.
+- **R4.** The limit counts occurrences of the option, not individual values: for an option with `nargs=2`, each `--pt X Y` counts once.
+- **R5.** The limit applies to the final value no matter where it came from, including values read from an environment variable.
+- **R6.** The limit is enforced before the option&#x27;s `callback` runs; the callback is not called when the limit is exceeded.
+- **R7.** Options without `max_count` keep their current unlimited behaviour; help output and `to_info_dict()` are unchanged.
+
+## Out of scope
+
+- A minimum count is not required.
+- Showing the limit in `--help` is not required.
+
+## Constraints
+
+- All existing behaviour not mentioned above must stay the same; the existing test suite must keep passing.
+- Do not modify or delete existing tests. Your change will be checked with additional hidden tests that exercise the requirements above.
+- Use only the Python standard library and the project&#x27;s existing dependencies.
+</pre><h3>solution/solution.patch</h3><pre>diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2530,6 +2530,7 @@
+         hidden: bool = False,
+         show_choices: bool = True,
+         show_envvar: bool = False,
++        max_count: t.Optional[int] = None,
+         **attrs: t.Any,
+     ) -&gt; None:
+         if help:
+@@ -2608,6 +2609,18 @@
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if max_count is not None:
++            if not self.multiple:
++                raise TypeError(&quot;&#x27;max_count&#x27; is only valid with &#x27;multiple=True&#x27;.&quot;)
++
++            if isinstance(max_count, bool) or not isinstance(max_count, int):
++                raise ValueError(&quot;&#x27;max_count&#x27; must be an integer.&quot;)
++
++            if max_count &lt; 1:
++                raise ValueError(&quot;&#x27;max_count&#x27; must be at least 1.&quot;)
++
++        self.max_count: t.Optional[int] = max_count
++
+         if __debug__:
+             if self.nargs == -1:
+                 raise TypeError(&quot;nargs=-1 is not supported for options.&quot;)
+@@ -2629,6 +2642,24 @@
+ 
+                 if self.is_flag:
+                     raise TypeError(&quot;&#x27;count&#x27; is not valid with &#x27;is_flag&#x27;.&quot;)
++
++    def type_cast_value(self, ctx: Context, value: t.Any) -&gt; t.Any:
++        value = super().type_cast_value(ctx, value)
++
++        if (
++            self.max_count is not None
++            and value is not None
++            and len(value) &gt; self.max_count
++        ):
++            raise BadParameter(
++                _(&quot;At most {max} values are allowed (got {count}).&quot;).format(
++                    max=self.max_count, count=len(value)
++                ),
++                ctx=ctx,
++                param=self,
++            )
++
++        return value
+ 
+     def to_info_dict(self) -&gt; t.Dict[str, t.Any]:
+         info_dict = super().to_info_dict()
+</pre></div></details>
+<h2>Rejected candidates</h2><ul><li>none</li></ul>
+<h2>Run the Harbor validation matrix</h2>
+<pre>harbor run -p task_packages/tasks/&lt;task&gt; -a nop -k 1 -o jobs/nop --no-delete -y      # expect reward 0.0
+harbor run -p task_packages/tasks/&lt;task&gt; -a oracle -k 1 -o jobs/oracle --no-delete -y # expect reward 1.0</pre>
+</main></body></html>

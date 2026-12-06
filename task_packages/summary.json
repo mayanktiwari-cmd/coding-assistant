@@ -1,0 +1,136 @@
+{
+  "generator": "taskgen 1.0.0",
+  "harbor_lint": null,
+  "generated_at": "2026-12-06T16:41:33.794672+00:00",
+  "repo": "pallets/click",
+  "repo_url": "https://github.com/pallets/click.git",
+  "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+  "tag": "8.1.8",
+  "seed": 42,
+  "baseline": {
+    "total": 650,
+    "passed": 627,
+    "skipped": 23,
+    "failed": 0
+  },
+  "rejected_candidates": [],
+  "tasks": [
+    {
+      "package_id": "click-intrange-step",
+      "slug": "intrange-step",
+      "title": "Step (grid) constraint for click.IntRange",
+      "kind": "validation_rule",
+      "difficulty": "medium",
+      "source": "catalog",
+      "overall": "pass",
+      "mutation_kill_rate": 1.0,
+      "gates": {
+        "feature_tests_fail_on_base": "pass",
+        "feature_tests_pass_with_patch": "pass",
+        "regression_existing_tests_pass": "pass",
+        "mutation_kill_rate": "pass",
+        "flakiness_5_runs": "pass",
+        "spec_to_test_traceability": "pass",
+        "over_specification_second_solution": "pass"
+      },
+      "f2p": 14,
+      "p2p": 630,
+      "duration_sec": 6.0,
+      "task_dir": "tasks/click-intrange-step"
+    },
+    {
+      "package_id": "click-option-conflicts-with",
+      "slug": "option-conflicts-with",
+      "title": "Mutually exclusive options with conflicts_with",
+      "kind": "interaction",
+      "difficulty": "medium",
+      "source": "catalog",
+      "overall": "pass",
+      "mutation_kill_rate": 1.0,
+      "gates": {
+        "feature_tests_fail_on_base": "pass",
+        "feature_tests_pass_with_patch": "pass",
+        "regression_existing_tests_pass": "pass",
+        "mutation_kill_rate": "pass",
+        "flakiness_5_runs": "pass",
+        "spec_to_test_traceability": "pass",
+        "over_specification_second_solution": "pass"
+      },
+      "f2p": 10,
+      "p2p": 629,
+      "duration_sec": 6.4,
+      "task_dir": "tasks/click-option-conflicts-with"
+    },
+    {
+      "package_id": "click-path-allowed-extensions",
+      "slug": "path-allowed-extensions",
+      "title": "File extension allow-list for click.Path",
+      "kind": "new_parameter",
+      "difficulty": "easy",
+      "source": "catalog",
+      "overall": "pass",
+      "mutation_kill_rate": 1.0,
+      "gates": {
+        "feature_tests_fail_on_base": "pass",
+        "feature_tests_pass_with_patch": "pass",
+        "regression_existing_tests_pass": "pass",
+        "mutation_kill_rate": "pass",
+        "flakiness_5_runs": "pass",
+        "spec_to_test_traceability": "pass",
+        "over_specification_second_solution": "pass"
+      },
+      "f2p": 15,
+      "p2p": 629,
+      "duration_sec": 6.6,
+      "task_dir": "tasks/click-path-allowed-extensions"
+    },
+    {
+      "package_id": "click-group-command-aliases",
+      "slug": "group-command-aliases",
+      "title": "Subcommand aliases for click groups",
+      "kind": "dispatch",
+      "difficulty": "medium",
+      "source": "catalog",
+      "overall": "pass",
+      "mutation_kill_rate": 1.0,
+      "gates": {
+        "feature_tests_fail_on_base": "pass",
+        "feature_tests_pass_with_patch": "pass",
+        "regression_existing_tests_pass": "pass",
+        "mutation_kill_rate": "pass",
+        "flakiness_5_runs": "pass",
+        "spec_to_test_traceability": "pass",
+        "over_specification_second_solution": "pass"
+      },
+      "f2p": 13,
+      "p2p": 629,
+      "duration_sec": 6.1,
+      "task_dir": "tasks/click-group-command-aliases"
+    },
+    {
+      "package_id": "click-option-max-count",
+      "slug": "option-max-count",
+      "title": "Occurrence limit for multiple-value options",
+      "kind": "limit_rule",
+      "difficulty": "easy",
+      "source": "catalog",
+      "overall": "pass",
+      "mutation_kill_rate": 1.0,
+      "gates": {
+        "feature_tests_fail_on_base": "pass",
+        "feature_tests_pass_with_patch": "pass",
+        "regression_existing_tests_pass": "pass",
+        "mutation_kill_rate": "pass",
+        "flakiness_5_runs": "pass",
+        "spec_to_test_traceability": "pass",
+        "over_specification_second_solution": "pass"
+      },
+      "f2p": 11,
+      "p2p": 629,
+      "duration_sec": 6.2,
+      "task_dir": "tasks/click-option-max-count"
+    }
+  ],
+  "passed": 5,
+  "duration_sec": 38.0
+}

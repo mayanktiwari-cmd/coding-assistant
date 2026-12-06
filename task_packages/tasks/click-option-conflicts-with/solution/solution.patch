@@ -1,0 +1,63 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2530,6 +2530,7 @@
+         hidden: bool = False,
+         show_choices: bool = True,
+         show_envvar: bool = False,
++        conflicts_with: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -2608,6 +2609,18 @@
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if conflicts_with is None:
++            conflicts_with = ()
++        elif isinstance(conflicts_with, str):
++            conflicts_with = (conflicts_with,)
++
++        self.conflicts_with: t.Tuple[str, ...] = tuple(conflicts_with)
++
++        if self.name is not None and self.name in self.conflicts_with:
++            raise ValueError(
++                f"Option {self.name!r} cannot conflict with itself."
++            )
++
+         if __debug__:
+             if self.nargs == -1:
+                 raise TypeError("nargs=-1 is not supported for options.")
+@@ -2629,6 +2642,32 @@
+ 
+                 if self.is_flag:
+                     raise TypeError("'count' is not valid with 'is_flag'.")
++
++    def handle_parse_result(
++        self, ctx: Context, opts: t.Mapping[str, t.Any], args: t.List[str]
++    ) -> t.Tuple[t.Any, t.List[str]]:
++        if self.conflicts_with and self.name in opts and not ctx.resilient_parsing:
++            for other_name in self.conflicts_with:
++                if other_name not in opts:
++                    continue
++
++                other_label = other_name
++
++                for param in ctx.command.get_params(ctx):
++                    if param.name == other_name:
++                        other_label = (
++                            param.opts[0] if isinstance(param, Option) else
++                            param.human_readable_name
++                        )
++                        break
++
++                ctx.fail(
++                    _("Option {name!r} cannot be used together with {other!r}.").format(
++                        name=self.opts[0], other=other_label
++                    )
++                )
++
++        return super().handle_parse_result(ctx, opts, args)
+ 
+     def to_info_dict(self) -> t.Dict[str, t.Any]:
+         info_dict = super().to_info_dict()

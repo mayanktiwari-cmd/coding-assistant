@@ -1,7 +1,7 @@
 # TaskForge (`taskgen`)
 
-**Team:** taskforge  
-**Leader:** [Leader Name]  
+**Team:** Magicians  
+**Leader:** Mayank Tiwari  
 **Event:** Innodata AI Hackathon 2026 — Track 1  
 **Repo:** https://github.com/mayanktiwari-cmd/coding-assistant.git
 
